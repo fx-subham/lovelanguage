@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Surprise For You ❤️</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #ffd9e5 0,
+                    #ff9fba 38%,
+                    #b85c88 100%
+                );
+
+            font-family: "Poppins", sans-serif;
+            color: white;
+        }
+
+
+        /* MAIN SCREEN */
+
+        .screen {
+            width: min(92%, 520px);
+            text-align: center;
+            position: relative;
+            z-index: 5;
+
+            padding: 28px 22px;
+        }
+
+
+        /* GLASS CARD */
+
+        .card {
+            background: rgba(255, 255, 255, 0.16);
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+
+            backdrop-filter: blur(16px);
+
+            border-radius: 30px;
+
+            padding: 34px 24px;
+
+            box-shadow:
+                0 25px 70px rgba(74, 17, 47, 0.28);
+        }
+
+
+        h1 {
+            font-size: clamp(28px, 7vw, 42px);
+            line-height: 1.15;
+        }
+
+
+        .sub {
+            margin-top: 12px;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+            opacity: 0.95;
+        }
+
+
+        /* ROMANTIC FONT */
+
+        .script {
+            font-family: "Great Vibes", cursive;
+
+            font-size: 48px;
+
+            margin-top: 8px;
+        }
+
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* =========================
+           GIFT BOX
+        ========================= */
+
+        .gift-wrap {
+            cursor: pointer;
+
+            display: inline-block;
+
+            margin: 25px auto 10px;
+
+            animation: bounce 1.8s infinite;
+        }
+
+
+        .gift {
+            position: relative;
+
+            width: 150px;
+            height: 120px;
+
+            margin: auto;
+        }
+
+
+        .box {
+            position: absolute;
+
+            left: 10px;
+            bottom: 0;
+
+            width: 130px;
+            height: 85px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff416c,
+                    #e91e63
+                );
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 15px 25px #7b244e55;
+        }
+
+
+        .lid {
+            position: absolute;
+
+            left: 0;
+            top: 20px;
+
+            width: 150px;
+            height: 35px;
+
+            background: #ff5b7c;
+
+            border-radius: 8px;
+
+            z-index: 3;
+        }
+
+
+        .ribbon-v {
+            position: absolute;
+
+            left: 60px;
+            top: 0;
+
+            width: 30px;
+            height: 120px;
+
+            background: #ffd1dc;
+
+            z-index: 4;
+        }
+
+
+        .ribbon-h {
+            position: absolute;
+
+            left: 0;
+            top: 35px;
+
+            width: 150px;
+            height: 16px;
+
+            background: #ffd1dc;
+
+            z-index: 5;
+        }
+
+
+        /* BOW */
+
+        .bow:before,
+        .bow:after {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            width: 38px;
+            height: 28px;
+
+            background: #ffd1dc;
+
+            border-radius:
+                50% 50% 10% 50%;
+        }
+
+
+        .bow:before {
+            left: 38px;
+
+            transform: rotate(25deg);
+        }
+
+
+        .bow:after {
+            right: 38px;
+
+            transform: rotate(-25deg);
+        }
+
+
+        @keyframes bounce {
+
+            50% {
+                transform:
+                    translateY(-10px)
+                    rotate(-2deg);
+            }
+
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btns {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 16px;
+
+            margin-top: 25px;
+
+            min-height: 58px;
+
+            position: relative;
+        }
+
+
+        button {
+            border: 0;
+
+            border-radius: 999px;
+
+            padding: 14px 28px;
+
+            font:
+                600 16px
+                "Poppins",
+                sans-serif;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px #6b1c4650;
+
+            transition: 0.25s;
+        }
+
+
+        #yes {
+            background: #ff174f;
+
+            color: white;
+        }
+
+
+        #no {
+            background: white;
+
+            color: #e91e63;
+        }
+
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+
+        /* =========================
+           PHOTO
+        ========================= */
+
+        .photo-frame {
+            margin: 22px auto 18px;
+
+            padding: 9px;
+
+            width: min(100%, 390px);
+
+            background: white;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 18px 45px #5a183d55;
+
+            transform: rotate(-1deg);
+        }
+
+
+        .photo-frame img {
+            display: block;
+
+            width: 100%;
+
+            border-radius: 14px;
+        }
+
+
+        /* =========================
+           LOVE MESSAGE
+        ========================= */
+
+        .message {
+            line-height: 1.75;
+
+            font-size: 15px;
+        }
+
+
+        .heartline {
+            font-size: 27px;
+
+            margin: 13px 0;
+        }
+
+
+        .final {
+            font-family:
+                "Great Vibes",
+                cursive;
+
+            font-size: 35px;
+
+            margin-top: 12px;
+        }
+
+
+        /* =========================
+           FLOATING HEARTS
+        ========================= */
+
+        .floating {
+            position: fixed;
+
+            bottom: -50px;
+
+            font-size: 22px;
+
+            animation:
+                float linear forwards;
+
+            pointer-events: none;
+        }
+
+
+        @keyframes float {
+
+            to {
+                transform:
+                    translateY(-115vh)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+
+        }
+
+
+        /* BUTTON SHAKE */
+
+        .shake {
+            animation: shake 0.35s;
+        }
+
+
+        @keyframes shake {
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-3px);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         SURPRISE BOX SCREEN
+    ====================================== -->
+
+    <div id="intro" class="screen">
+
+        <div class="card">
+
+            <div class="script">
+                For My Babu ❤️
+            </div>
+
+
+            <p class="sub">
+
+                I made a tiny surprise for you... 🥺
+
+                <br>
+
+                but you have to open it yourself. 🙈
+
+            </p>
+
+
+            <!-- GIFT -->
+
+            <div
+                class="gift-wrap"
+                id="gift"
+            >
+
+                <div class="gift">
+
+                    <div class="bow"></div>
+
+                    <div class="lid"></div>
+
+                    <div class="box"></div>
+
+                    <div class="ribbon-v"></div>
+
+                    <div class="ribbon-h"></div>
+
+                </div>
+
+            </div>
+
+
+            <p class="sub">
+
+                <b>
+                    Tap the gift 🎁
+                </b>
+
+                <br>
+
+                <small>
+                    Something from my heart is waiting inside...
+                </small>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         QUESTION SCREEN
+    ====================================== -->
+
+    <div
+        id="question"
+        class="screen hidden"
+    >
+
+        <div class="card">
+
+
+            <div style="font-size:58px">
+                🥺❤️
+            </div>
+
+
+            <div class="script">
+                Oyee Babu...
+            </div>
+
+
+            <p class="sub">
+
+                After everything we've shared,
+                I have one very important question.
+
+            </p>
+
+
+            <h1 style="margin-top:15px">
+
+                Do you love me? 💕 
+
+            </h1>
+
+
+            <p class="sub">
+
+                Choose carefully... 😌
+
+                <br>
+
+                <b>
+                    There is only one correct answer. 😂
+                </b>
+
+            </p>
+
+
+            <div class="btns">
+
+                <button id="yes">
+
+                    YES ❤️
+
+                </button>
+
+
+                <button id="no">
+
+                    NO 😭
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         YES / LOVE SCREEN
+    ====================================== -->
+
+    <div
+        id="love"
+        class="screen hidden"
+        style="
+            max-height:96vh;
+            overflow:auto;
+        "
+    >
+
+        <div class="card">
+
+
+            <div style="font-size:55px">
+
+                😭❤️
+
+            </div>
+
+
+            <div class="script">
+
+                I knew it...
+
+            </div>
+
+
+            <h1 style="margin-top:4px">
+
+                I LOVE YOU TOO, BABU! 🥹
+
+            </h1>
+
+
+            <!-- YOUR PHOTO -->
+
+            <div class="photo-frame">
+
+                <img
+                    src="our-photo.jpeg"
+                    alt="Our special memory"
+                >
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="message">
+
+                You are not just a person I love.
+
+                You are one of the most beautiful
+                parts of my life. 🫂
+
+                <br><br>
+
+
+                I want to be there for your smiles,
+                your bad days, your silly talks,
+                your little moods,
+
+                and all those random moments
+                that somehow become my favourite memories. ❤️
+
+                <br><br>
+
+
+                I want to keep choosing you —
+
+                today, tomorrow,
+
+                and in all the little tomorrows
+                after that.
+
+                <br><br>
+
+
+                Thank you for being
+
+                <b>
+                    you
+                </b>
+
+                , my babu.
+
+                You make ordinary days
+                feel special. 🌸
+
+            </div>
+
+
+            <div class="heartline">
+
+                💗 💕 💖 💘 💗
+
+            </div>
+
+
+            <div class="final">
+
+                Forever yours,
+                my cutie 🫶🏻❤️
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+
+        const intro =
+            document.getElementById("intro");
+
+        const question =
+            document.getElementById("question");
+
+        const love =
+            document.getElementById("love");
+
+        const gift =
+            document.getElementById("gift");
+
+        const no =
+            document.getElementById("no");
+
+        const yes =
+            document.getElementById("yes");
+
+
+        /* =========================
+           OPEN SURPRISE
+        ========================= */
+
+        gift.addEventListener(
+            "click",
+            function () {
+
+                intro.classList.add(
+                    "hidden"
+                );
+
+                question.classList.remove(
+                    "hidden"
+                );
+
+                createHearts(12);
+
+            }
+        );
+
+
+        /* =========================
+           MOVE NO BUTTON
+        ========================= */
+
+        function moveNo() {
+
+            const maxX =
+                Math.max(
+                    60,
+                    window.innerWidth / 2 - 110
+                );
+
+            const maxY = 130;
+
+
+            const randomX =
+                Math.random() * maxX + 15;
+
+
+            const randomY =
+                Math.random() * maxY +
+                window.innerHeight / 2 +
+                40;
+
+
+            no.style.position = "fixed";
+
+
+            no.style.left =
+                randomX + "px";
+
+
+            no.style.top =
+                randomY + "px";
+
+
+            no.classList.add(
+                "shake"
+            );
+
+
+            setTimeout(
+                function () {
+
+                    no.classList.remove(
+                        "shake"
+                    );
+
+                },
+                350
+            );
+
+        }
+
+
+        /* DESKTOP */
+
+        no.addEventListener(
+            "mouseenter",
+            moveNo
+        );
+
+
+        /* MOBILE */
+
+        no.addEventListener(
+            "touchstart",
+            function (event) {
+
+                event.preventDefault();
+
+                moveNo();
+
+            }
+        );
+
+
+        /* IF SHE SOMEHOW CLICKS */
+
+        no.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                moveNo();
+
+            }
+        );
+
+
+        /* =========================
+           YES BUTTON
+        ========================= */
+
+        yes.addEventListener(
+            "click",
+            function () {
+
+                question.classList.add(
+                    "hidden"
+                );
+
+
+                love.classList.remove(
+                    "hidden"
+                );
+
+
+                no.style.position = "";
+
+
+                createHearts(45);
+
+            }
+        );
+
+
+        /* =========================
+           HEART ANIMATION
+        ========================= */
+
+        function createHearts(count) {
+
+            const emojis = [
+                "❤️",
+                "💕",
+                "💗",
+                "💖",
+                "💘",
+                "✨"
+            ];
+
+
+            for (
+                let i = 0;
+                i < count;
+                i++
+            ) {
+
+                const heart =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                heart.className =
+                    "floating";
+
+
+                heart.textContent =
+                    emojis[
+                        Math.floor(
+                            Math.random() *
+                            emojis.length
+                        )
+                    ];
+
+
+                heart.style.left =
+                    Math.random() * 100 +
+                    "vw";
+
+
+                heart.style.animationDuration =
+                    3 +
+                    Math.random() * 4 +
+                    "s";
+
+
+                heart.style.fontSize =
+                    16 +
+                    Math.random() * 20 +
+                    "px";
+
+
+                document.body.appendChild(
+                    heart
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        heart.remove();
+
+                    },
+                    7500
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
